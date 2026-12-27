@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhirami ❤️ Forever Love</title>
+  <meta name="description" content="A love letter, a question, and forever — for Abhirami." />
+
+  <!-- Google Fonts: 'Playfair Display' for elegant display headlines, 'Cormorant Garamond' for romantic serif body copy, 'Poppins' for clean UI text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       AMBIENT BACKGROUND LAYER
+       Floating hearts, sparkles and glow orbs are injected here
+       by JavaScript. This layer sits behind everything and is
+       purely decorative (aria-hidden).
+  ========================================================== -->
+  <div class="bg-layer" id="bgLayer" aria-hidden="true">
+    <div class="glow glow--one"></div>
+    <div class="glow glow--two"></div>
+    <div class="glow glow--three"></div>
+    <div class="hearts-field" id="heartsField"></div>
+    <div class="sparkle-field" id="sparkleField"></div>
+  </div>
+
+  <!-- Custom floating heart cursor trail target (JS moves this) -->
+  <div class="cursor-heart" id="cursorHeart" aria-hidden="true">❤</div>
+
+  <!-- =========================================================
+       LANDING / INTRO SEQUENCE
+       Grand entrance animation shown on load, then dismissed.
+  ========================================================== -->
+  <section class="intro" id="intro">
+    <div class="intro__confetti" id="introConfetti" aria-hidden="true"></div>
+
+    <div class="intro__content">
+      <p class="intro__eyebrow">a letter, a question, forever</p>
+      <h1 class="intro__title">
+        <span class="intro__line intro__line--1">I LOVE YOU</span>
+        <span class="intro__line intro__line--2">ABHIRAMI <span class="heart-pulse">❤️</span></span>
+      </h1>
+      <p class="intro__sub">Something beautiful is loading for you, En Ponnu…</p>
+      <div class="intro__loader">
+        <div class="intro__loader-fill" id="introLoaderFill"></div>
+      </div>
+      <button class="intro__enter-btn" id="enterBtn">Open your gift 💌</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN EXPERIENCE (hidden until intro completes)
+  ========================================================== -->
+  <main class="site" id="site">
+
+    <!-- ---------- HERO / PROPOSAL QUESTION ---------- -->
+    <section class="section hero" id="hero">
+      <div class="hero__ring" aria-hidden="true"></div>
+
+      <div class="reveal hero__eyebrow">for En Ponnu, the girl who stole my heart</div>
+
+      <div class="proposal-card reveal">
+        <div class="proposal-card__shine" aria-hidden="true"></div>
+        <p class="proposal-card__kicker">Abhirami, En Ponnu</p>
+        <h2 class="proposal-card__question">Will you be my forever love? <span class="heart-pulse">❤️</span></h2>
+        <p class="proposal-card__hint">choose wisely, my love…</p>
+
+        <div class="proposal-card__buttons">
+          <button class="btn btn--yes" id="yesBtn">YES 💖</button>
+          <button class="btn btn--no" id="noBtn">NO 💔</button>
+        </div>
+
+        <p class="taunt" id="taunt" aria-live="polite"></p>
+      </div>
+
+      <div class="scroll-cue reveal" aria-hidden="true">
+        <span></span>
+        <p>scroll for our story</p>
+      </div>
+    </section>
+
+    <!-- ---------- DAYS SINCE COUNTDOWN ---------- -->
+    <section class="section counter-section">
+      <div class="reveal section-heading">
+        <p class="section-heading__eyebrow">every second brings it closer</p>
+        <h2 class="section-heading__title">Counting Down, En Ponnu</h2>
+      </div>
+
+      <div class="counter reveal" id="counter" role="timer">
+<div class="counter__box"><span class="counter__num" id="cDays">00</span><span class="counter__label">days</span></div>
+<div class="counter__box"><span class="counter__num" id="cHours">00</span><span class="counter__label">hours</span></div>
+<div class="counter__box"><span class="counter__num" id="cMins">00</span><span class="counter__label">minutes</span></div>
+<div class="counter__box"><span class="counter__num" id="cSecs">00</span><span class="counter__label">seconds</span></div>
+      </div>
+      <p class="counter__note reveal" id="cNote">…and counting, every single second. ✨</p>
+      <p class="counter__since reveal"><span id="sinceDays"></span> days since I fell for you</p>
+    </section>
+
+    <!-- ---------- FIVE-YEAR COUNTDOWN ---------- -->
+    <section class="section five-section">
+      <div class="five reveal">
+        <div class="five__heart heart-pulse" aria-hidden="true">💞</div>
+        <h2 class="five__title">Our Five-Year Journey ❤️</h2>
+        <p class="five__sub">Every heartbeat until then is yours, En Ponnu.</p>
+        <div class="five__grid" role="timer">
+<div class="counter__box"><span class="counter__num" id="fDays">00</span><span class="counter__label">days</span></div>
+<div class="counter__box"><span class="counter__num" id="fHours">00</span><span class="counter__label">hours</span></div>
+<div class="counter__box"><span class="counter__num" id="fMins">00</span><span class="counter__label">minutes</span></div>
+<div class="counter__box"><span class="counter__num" id="fSecs">00</span><span class="counter__label">seconds</span></div>
+        </div>
+        <p class="five__date" id="fNote">Until December 2031</p>
+      </div>
+    </section>
+
+    <!-- ---------- ROTATING LOVE QUOTES ---------- -->
+    <section class="section quotes-section">
+      <div class="quote-card reveal">
+        <span class="quote-card__mark" aria-hidden="true">"</span>
+        <p class="quote-card__text" id="quoteText">Loading...</p>
+        <div class="quote-card__dots" id="quoteDots"></div>
+      </div>
+    </section>
+
+    <!-- ---------- PHOTO GALLERY ---------- -->
+    <section class="section gallery-section">
+      <div class="reveal section-heading">
+        <p class="section-heading__eyebrow">little moments, big memories</p>
+        <h2 class="section-heading__title">Our Gallery</h2>
+        <p class="section-heading__desc">Our moments, En Ponnu. Tap a photo to see it closer 💕</p>
+      </div>
+
+      <div class="gallery reveal">
+        <figure class="gallery__item gallery__item--1"><button type="button" class="gallery__open" aria-label="Enlarge photo 1"><img src="images/photo1.jpeg" alt="Abhirami resting on Regin’s shoulder as he takes a selfie" /></button></figure>
+        <figure class="gallery__item gallery__item--2"><button type="button" class="gallery__open" aria-label="Enlarge photo 2"><img src="images/photo2.jpeg" alt="Abhirami leaning on Regin, her hand over her face" /></button></figure>
+        <figure class="gallery__item gallery__item--3"><button type="button" class="gallery__open" aria-label="Enlarge photo 3"><img src="images/photo3.jpeg" alt="Close selfie of Regin with Abhirami resting on his shoulder" /></button></figure>
+        <figure class="gallery__item gallery__item--4"><button type="button" class="gallery__open" aria-label="Enlarge photo 4"><img src="images/photo4.jpeg" alt="Regin looking up while Abhirami leans into him" /></button></figure>
+        <figure class="gallery__item gallery__item--5"><button type="button" class="gallery__open" aria-label="Enlarge photo 5"><img src="images/photo5.jpeg" alt="Regin and Abhirami together on a street at night" /></button></figure>
+      </div>
+    </section>
+
+    <!-- ---------- OUR FUTURE JOURNEY TIMELINE ---------- -->
+    <section class="section timeline-section">
+      <div class="reveal section-heading">
+        <p class="section-heading__eyebrow">what's ahead of us</p>
+        <h2 class="section-heading__title">Our Future Journey</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline__line" aria-hidden="true"></div>
+
+        <div class="timeline__item reveal">
+          <div class="timeline__icon">💍</div>
+          <div class="timeline__content">
+            <h3>Marry</h3>
+            <p>Promising forever, in front of everyone we love.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item timeline__item--right reveal">
+          <div class="timeline__icon">🌍</div>
+          <div class="timeline__content">
+            <h3>World Tour</h3>
+            <p>Exploring every corner of this beautiful world, together.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item reveal">
+          <div class="timeline__icon">👶</div>
+          <div class="timeline__content">
+            <h3>Kids</h3>
+            <p>Building a family filled with laughter and love.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item timeline__item--right reveal">
+          <div class="timeline__icon">🚀</div>
+          <div class="timeline__content">
+            <h3>Start a Business Together</h3>
+            <p>Chasing big dreams, side by side, as a team.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item reveal">
+          <div class="timeline__icon">❤️</div>
+          <div class="timeline__content">
+            <h3>Love Until Our Last Breath</h3>
+            <p>Choosing each other, every day, for the rest of our lives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- FOOTER ---------- -->
+    <footer class="footer">
+      <p>made with <span class="heart-pulse">❤️</span> by Regin Ashik, for Abhirami, En Ponnu</p>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       YES CELEBRATION OVERLAY (hidden by default)
+  ========================================================== -->
+  <div class="celebration" id="celebration" aria-hidden="true">
+    <div class="celebration__burst" id="celebrationBurst" aria-hidden="true"></div>
+
+    <div class="love-letter">
+      <button class="love-letter__close" id="closeCelebration" aria-label="Close">✕</button>
+      <div class="love-letter__seal">💌</div>
+      <h2 class="love-letter__title">She said YES! <span class="heart-pulse">❤️</span></h2>
+
+      <div class="love-letter__body">
+        <p>Hi Abhirami, En Ponnu,</p>
+        <p>This is your caring partner, Regin Ashik.</p>
+        <p>Many times I hurt you so much, and I am truly sorry for that.</p>
+        <p>I really like you so much, and thank you for coming into my life.</p>
+        <p>Surely, one day we will start our beautiful future together, and I have many dreams and plans for us.</p>
+
+        <div class="love-letter__plans">
+          <p class="love-letter__plans-title">Our Future Plans</p>
+          <ul>
+            <li>💍 Marry</li>
+            <li>🌍 World Tour</li>
+            <li>👶 Kids</li>
+            <li>🚀 Start a Business Together</li>
+            <li>❤️ Love Until Our Last Breath</li>
+          </ul>
+        </div>
+
+        <p>Thank you for being part of my life. You are very special to me, and I hope our future will be filled with happiness, love, success, and unforgettable memories together.</p>
+      </div>
+
+      <p class="love-letter__signature">— Regin Ashik</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BACKGROUND MUSIC CONTROL (optional / soft)
+       No audio file needed — script.js synthesizes a gentle,
+       original romantic melody live via the Web Audio API, so
+       there's nothing to host and no copyright to worry about.
+       Starts only on user click, per browser autoplay policy.
+  ========================================================== -->
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle background music" title="Play a soft romantic melody">
+    <span id="musicIcon">🎵</span>
+  </button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <img id="lightboxImg" src="" alt="" />
+    <button type="button" class="lightbox__btn lightbox__close" aria-label="Close">✕</button>
+    <button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous photo">‹</button>
+    <button type="button" class="lightbox__btn lightbox__next" aria-label="Next photo">›</button>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
